@@ -8,7 +8,9 @@ document.querySelectorAll('.img[data-src]').forEach((el) => {
   const probe = new Image()
   probe.onload = () => { el.style.backgroundImage = `url("${src}")`; el.dataset.photo = src }
   // Portfolio tiles without a photo yet stay out of the grid instead of showing an empty box.
-  probe.onerror = () => { const tile = el.closest('.tile'); if (tile) tile.hidden = true }
+  probe.onerror = () => { const tile = el.closest('.tile'); if (tile) tile.hidden = true
+    // No portrait yet: About becomes a single centered column.
+    if (el.classList.contains('about-img')) { el.hidden = true; el.closest('.about-grid').classList.add('no-photo') } }
   probe.src = src
 })
 
