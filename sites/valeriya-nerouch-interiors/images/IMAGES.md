@@ -24,3 +24,9 @@ marble, brushed gold, bright natural ocean light, no people, no text, no logos.
 Prompt starter for generated images:
 "Editorial architectural photograph of a luxury Miami [room], bright ocean light, cream and warm sand palette,
 white marble, light oak, brushed gold accents, clean and uncluttered, magazine quality, no people, no text."
+
+## Status
+In place (cut from the first four-room image): hero-living, portfolio-living, portfolio-dining, portfolio-kitchen,
+portfolio-bedroom, service-full, service-turnkey, service-reno, service-styling.
+Still needed: portfolio-closet, portfolio-terrace, portfolio-bath, portfolio-entry (tiles stay hidden until added), valeriya.jpg.
+For a sharper hero, replace hero-living.jpg with a 2400px-wide version.

@@ -7,6 +7,8 @@ document.querySelectorAll('.img[data-src]').forEach((el) => {
   const src = el.dataset.src
   const probe = new Image()
   probe.onload = () => { el.style.backgroundImage = `url("${src}")`; el.dataset.photo = src }
+  // Portfolio tiles without a photo yet stay out of the grid instead of showing an empty box.
+  probe.onerror = () => { const tile = el.closest('.tile'); if (tile) tile.hidden = true }
   probe.src = src
 })
 
