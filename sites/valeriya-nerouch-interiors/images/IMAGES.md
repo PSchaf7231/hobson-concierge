@@ -26,7 +26,7 @@ Prompt starter for generated images:
 white marble, light oak, brushed gold accents, clean and uncluttered, magazine quality, no people, no text."
 
 ## Status
-In place (portfolio-closet added separately; the rest cut from the first four-room image): hero-living, portfolio-living, portfolio-dining, portfolio-kitchen,
+In place (portfolio-closet and portfolio-terrace added separately; the rest cut from the first four-room image): hero-living, portfolio-living, portfolio-dining, portfolio-kitchen,
 portfolio-bedroom, service-full, service-turnkey, service-reno, service-styling.
-Still needed: portfolio-terrace, portfolio-bath, portfolio-entry (tiles stay hidden until added), valeriya.jpg.
+Still needed: portfolio-bath, portfolio-entry (tiles stay hidden until added), valeriya.jpg.
 For a sharper hero, replace hero-living.jpg with a 2400px-wide version.
