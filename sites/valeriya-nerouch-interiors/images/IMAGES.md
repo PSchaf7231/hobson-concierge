@@ -28,5 +28,5 @@ white marble, light oak, brushed gold accents, clean and uncluttered, magazine q
 ## Status
 In place (portfolio-closet and portfolio-terrace added separately; the rest cut from the first four-room image): hero-living, portfolio-living, portfolio-dining, portfolio-kitchen,
 portfolio-bedroom, service-full, service-turnkey, service-reno, service-styling.
-Still needed: portfolio-bath, portfolio-entry (tiles stay hidden until added), valeriya.jpg.
-For a sharper hero, replace hero-living.jpg with a 2400px-wide version.
+Hero is now a full-size 2000px image. Still needed: portfolio-bath, portfolio-entry (tiles stay hidden until added), valeriya.jpg.
+

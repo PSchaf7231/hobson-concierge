@@ -36,7 +36,8 @@ h2{font-size:clamp(2.2rem,4.5vw,3.6rem)}
 .hero{position:relative;height:100vh;min-height:620px;display:flex;align-items:center;color:#fff;overflow:hidden}
 .hero-img{position:absolute;inset:0;transform:scale(1.06);animation:settle 2.8s cubic-bezier(.2,.7,.2,1) forwards;background-color:#cdbba2}
 @keyframes settle{to{transform:scale(1)}}
-.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,24,18,.38),rgba(30,24,18,.18) 40%,rgba(30,24,18,.58))}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,24,18,.55),rgba(30,24,18,.28) 55%,rgba(30,24,18,.08)),linear-gradient(180deg,rgba(30,24,18,.35),rgba(30,24,18,.18) 40%,rgba(30,24,18,.6))}
+.hero h1,.hero-sub,.eyebrow.light{text-shadow:0 2px 24px rgba(20,15,10,.45)}
 .hero-copy{position:relative;max-width:1240px;width:100%;margin:0 auto;padding:0 28px}
 .hero h1{font-size:clamp(3rem,8vw,6.6rem);font-weight:300;margin-bottom:26px}
 .hero-sub{max-width:520px;font-size:1.05rem;opacity:.92;margin-bottom:38px}
