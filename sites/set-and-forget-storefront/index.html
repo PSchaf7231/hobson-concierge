@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set &amp; Forget Media | A Real Website for $149</title>
+<meta name="description" content="A real website for your local business, $149 flat. One time, and the site is yours. Call or text Paul: (561) 255-7285.">
+<meta property="og:title" content="A real website for your business. $149 flat.">
+<meta property="og:description" content="One time. No monthly bill. The site is yours. Call or text Paul: (561) 255-7285.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f7f3ec;--ink:#102f36;--teal:#0e4a54;--coral:#d9481f;--card:#fffdf8;--line:#ddd2bd;--muted:#4c5a58;--serif:'DM Serif Display',Georgia,serif;--sans:'Public Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.brand{font-family:var(--serif);font-size:1.3rem}.brand i{color:var(--coral);font-style:normal}
+.top a.call{font-weight:700;color:var(--teal)}
+.hero{padding:40px 0 70px;display:grid;grid-template-columns:1.05fr 1fr;gap:50px;align-items:center}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.5rem,5.6vw,4.4rem);line-height:1.04;margin-bottom:20px}
+h1 em{font-style:normal;color:var(--coral)}
+.sub{font-size:1.15rem;color:var(--muted);max-width:480px;margin-bottom:28px}
+.sub strong{color:var(--ink)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:16px 28px;font-weight:700;border-radius:999px;font-size:1rem;border:2px solid var(--coral);background:var(--coral);color:#fff;transition:.25s}
+.btn:hover{background:transparent;color:var(--coral)}
+.btn.alt{background:transparent;color:var(--teal);border-color:var(--teal)}
+.btn.alt:hover{background:var(--teal);color:#fff}
+.stage{position:relative}
+.browser{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 24px 60px rgba(16,47,54,.22);border:1px solid var(--line)}
+.browser .bar{height:30px;background:#ece6d9;display:flex;align-items:center;gap:6px;padding:0 12px}
+.browser .bar i{width:9px;height:9px;border-radius:50%;background:#cfc6b2}
+.browser img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.phone{position:absolute;right:-14px;bottom:-34px;width:30%;border-radius:26px;border:6px solid #14262b;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.3);background:#14262b}
+.phone img{width:100%;aspect-ratio:390/844;object-fit:cover;object-position:top}
+.points{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:70px}
+.points div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
+.points strong{display:block;font-family:var(--serif);font-weight:400;font-size:2.2rem;color:var(--teal);line-height:1.1}
+.points h3{font-size:1.05rem;margin:6px 0}
+.points p{font-size:.95rem;color:var(--muted)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,3.8vw,2.8rem);line-height:1.1;margin-bottom:10px}
+.lead{color:var(--muted);margin-bottom:30px;max-width:560px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;margin-bottom:80px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(16,47,54,.14)}
+.card[hidden]{display:none}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.card .b{padding:20px 22px 24px}
+.tag{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--coral)}
+.card h3{font-family:var(--serif);font-weight:400;font-size:1.6rem;margin:4px 0 4px}
+.card p{color:var(--muted);font-size:.95rem;margin-bottom:10px}
+.card a.go{font-weight:700;color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-bottom:80px}
+.steps div{border-top:3px solid var(--coral);padding-top:14px}
+.steps b{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--coral)}
+.steps h3{font-family:var(--serif);font-weight:400;font-size:1.5rem;margin:4px 0}
+.steps p{color:var(--muted);font-size:.95rem}
+.close{background:var(--teal);color:#fff;border-radius:20px;text-align:center;padding:56px 24px;margin-bottom:50px}
+.close h2{color:#fff}
+.close .num{display:block;font-family:var(--serif);font-size:clamp(2.2rem,6vw,3.6rem);margin:10px 0 18px}
+.close .btn{border-color:#fff;background:#fff;color:var(--teal)}.close .btn.alt{background:transparent;color:#fff}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 0 40px}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:56px}.points,.steps,.grid{grid-template-columns:1fr}.phone{right:6px;width:32%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="brand" href="#">Set <i>&amp;</i> Forget Media</a><a class="call" href="tel:+15612557285">(561) 255-7285</a></div>
+
+  <header class="hero">
+    <div>
+      <h1>A real website for your business. <em>$149 flat.</em></h1>
+      <p class="sub">One time. No monthly bill from us, no renting your own site back. <strong>You pay once, and the site is yours.</strong> Built for local businesses in South Florida and beyond.</p>
+      <div class="cta"><a class="btn" href="tel:+15612557285">Call Paul</a><a class="btn alt" href="sms:+15612557285">Text Paul</a></div>
+    </div>
+    <div class="stage">
+      <div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="images/shot-valeriya.jpg" alt="Website built for Valeriya Nerouch Interiors"></div>
+      <div class="phone"><img src="images/phone-valeriya.jpg" alt="The same site on a phone"></div>
+    </div>
+  </header>
+
+  <section class="points">
+    <div><strong>$149</strong><h3>One flat price</h3><p>Not $149 to start and more later. Paid once, and the website is yours.</p></div>
+    <div><strong>Yours</strong><h3>You own the site</h3><p>Built to look right and load fast on the phone in your customer’s hand.</p></div>
+    <div><strong>1 tap</strong><h3>Your number up front</h3><p>One tap and they are calling you, not a competitor.</p></div>
+  </section>
+
+  <section>
+    <h2>Sites we have built</h2>
+    <p class="lead">Real sites for real businesses. Tap through and look, then picture yours up here.</p>
+    <div class="grid" id="grid">
+      <article class="card" data-img="shot-valeriya.jpg"><img src="images/shot-valeriya.jpg" alt="Valeriya Nerouch Interiors website"><div class="b"><span class="tag">Interior Design</span><h3>Valeriya Nerouch Interiors</h3><p>A portfolio site for a Miami interior designer. The photography does the talking.</p><a class="go" href="https://valeriyanerouch.vercel.app" target="_blank" rel="noopener">See it live →</a></div></article>
+      <article class="card" data-img="shot-hobson.jpg"><img src="images/shot-hobson.jpg" alt="Ask Hobson website"><div class="b"><span class="tag">Real Estate</span><h3>Ask Hobson</h3><p>A home concierge that answers buyers around the clock, on the hours people actually shop.</p><a class="go" href="https://askhobson.homes" target="_blank" rel="noopener">See it live →</a></div></article>
+      <!-- More cards appear automatically when their screenshot is added to /images. -->
+      <article class="card" data-img="shot-trattoria.jpg" hidden><img src="images/shot-trattoria.jpg" alt="Trattoria Lume website"><div class="b"><span class="tag">Restaurant</span><h3>Trattoria Lume</h3><p>An Italian restaurant site with the menu, the room, and the phone number up front.</p><a class="go" href="https://trattorialume.com" target="_blank" rel="noopener">See it live →</a></div></article>
+      <article class="card" data-img="shot-pools.jpg" hidden><img src="images/shot-pools.jpg" alt="Solace Pools website"><div class="b"><span class="tag">Pool Builder</span><h3>Solace Pools &amp; Outdoor Living</h3><p>Pools and outdoor living, shown the way customers dream about them.</p><a class="go" href="https://solacepools.setandforgetmedia.com" target="_blank" rel="noopener">See it live →</a></div></article>
+      <article class="card" data-img="shot-nextendeavor.jpg" hidden><img src="images/shot-nextendeavor.jpg" alt="Next Endeavor CRE website"><div class="b"><span class="tag">Commercial Real Estate</span><h3>Next Endeavor CRE</h3><p>Commercial real estate, presented clean for buyers, sellers and tenants.</p><a class="go" href="https://nextendeavorcre.com" target="_blank" rel="noopener">See it live →</a></div></article>
+      <article class="card" data-img="shot-bakery.jpg" hidden><img src="images/shot-bakery.jpg" alt="Melt Bake House website"><div class="b"><span class="tag">Bakery</span><h3>Melt Bake House</h3><p>A bakery site as warm as the ovens, with goods up front and easy to order.</p><a class="go" href="https://mbh-liart.vercel.app" target="_blank" rel="noopener">See it live →</a></div></article>
+      <article class="card" data-img="shot-tattoo.jpg" hidden><img src="images/shot-tattoo.jpg" alt="Rhino Ink demo website"><div class="b"><span class="tag">Tattoo Studio · Demo</span><h3>Rhino Ink</h3><p>A demo site for a tattoo studio, with a gallery of the work and booking on the page.</p><a class="go" href="https://rhinoink.vibepreview.app" target="_blank" rel="noopener">See it live →</a></div></article>
+    </div>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <div class="steps" style="margin-top:26px">
+      <div><b>Step 1</b><h3>Call or text Paul</h3><p>One conversation. Tell him what your business does and who you want calling you.</p></div>
+      <div><b>Step 2</b><h3>We build your site</h3><p>Your business, your photos, your number up front, built to look right on a phone.</p></div>
+      <div><b>Step 3</b><h3>It goes live. It is yours.</h3><p>$149 once. No monthly bill from us. Put the address on your cards, your truck, your receipts.</p></div>
+    </div>
+  </section>
+
+  <section class="close">
+    <h2>Your customers are searching right now.</h2>
+    <a class="num" href="tel:+15612557285">(561) 255-7285</a>
+    <div class="cta" style="justify-content:center"><a class="btn" href="tel:+15612557285">Call Paul</a><a class="btn alt" href="sms:+15612557285">Text Paul</a></div>
+  </section>
+  <footer>Set &amp; Forget Media · Paul Schafranick · Boca Raton / Delray Beach, Florida</footer>
+</div>
+<script>
+// Show a card only if its screenshot file exists, so there are never empty boxes.
+document.querySelectorAll('.card[data-img]').forEach(function (c) {
+  var im = c.querySelector('img');
+  var probe = new Image();
+  probe.onload = function () { c.hidden = false };
+  probe.onerror = function () { c.hidden = true };
+  probe.src = 'images/' + c.dataset.img;
+});
+</script>
+</body>
+</html>

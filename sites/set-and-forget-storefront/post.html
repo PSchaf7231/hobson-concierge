@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Public+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;background:#f7f3ec;font-family:'Public Sans',sans-serif;color:#102f36;display:flex;flex-direction:column;padding:70px 64px}
+.k{font-size:26px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#d9481f}
+h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:112px;line-height:1.02;margin:18px 0 26px}
+h1 em{font-style:normal;color:#d9481f}
+p{font-size:34px;line-height:1.4;color:#4c5a58;max-width:880px}
+.shot{margin:44px 0 0;border-radius:18px;overflow:hidden;box-shadow:0 30px 70px rgba(16,47,54,.28);border:1px solid #ddd2bd;background:#fff;position:relative}
+.bar{height:38px;background:#ece6d9;display:flex;gap:8px;align-items:center;padding:0 16px}.bar i{width:12px;height:12px;border-radius:50%;background:#cfc6b2}
+.shot img{width:100%;height:470px;object-fit:cover;object-position:top;display:block}
+.foot{margin-top:auto;background:#0e4a54;color:#fff;border-radius:22px;padding:30px 40px;display:flex;justify-content:space-between;align-items:center}
+.foot b{font-family:'DM Serif Display',serif;font-weight:400;font-size:46px}
+.foot span{font-size:26px;opacity:.85}
+</style></head><body>
+<div class="k" id="k"></div>
+<h1>A website like this. <em>$149.</em></h1>
+<p>One time. No monthly bill. The site is yours.</p>
+<div class="shot"><div class="bar"><i></i><i></i><i></i></div><img id="im" alt=""></div>
+<div class="foot"><div><b>Call or text Paul</b><br><span>Set &amp; Forget Media</span></div><b>(561) 255-7285</b></div>
+<script>
+var q=new URLSearchParams(location.search);
+document.getElementById('k').textContent=q.get('k')||'';
+document.getElementById('im').src='images/'+q.get('i');
+</script></body></html>
