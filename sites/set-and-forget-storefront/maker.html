@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Post maker | Set &amp; Forget Media</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Public+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Public Sans',sans-serif;background:#ece6d9;color:#102f36;padding:20px}
+.tools{max-width:620px;margin:0 auto 20px;background:#fff;border-radius:14px;padding:20px}
+h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:1.7rem;margin-bottom:12px}
+label{display:block;font-weight:700;font-size:.85rem;margin:12px 0 4px}
+select,textarea{width:100%;font:inherit;padding:11px;border:1px solid #ccc;border-radius:8px}
+textarea{height:110px}
+button{margin:12px 8px 0 0;padding:13px 22px;font:700 1rem 'Public Sans',sans-serif;border:0;border-radius:999px;background:#d9481f;color:#fff;cursor:pointer}
+button.alt{background:#0e4a54}
+.note{font-size:.85rem;color:#4c5a58;margin-top:10px}
+.holder{width:min(100%,540px);margin:0 auto;aspect-ratio:1080/1350;position:relative;overflow:hidden;border-radius:6px}
+#post{width:1080px;height:1350px;transform-origin:top left;background:#f7f3ec;color:#102f36;display:flex;flex-direction:column;padding:70px 64px;position:absolute;top:0;left:0}
+#post .k{font-size:26px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#d9481f}
+#post h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:112px;line-height:1.02;margin:18px 0 26px}
+#post h1 em{font-style:normal;color:#d9481f}
+#post p{font-size:34px;line-height:1.4;color:#4c5a58;max-width:880px}
+#post .shot{margin:44px 0 0;border-radius:18px;overflow:hidden;box-shadow:0 30px 70px rgba(16,47,54,.28);border:1px solid #ddd2bd;background:#fff}
+#post .bar{height:38px;background:#ece6d9;display:flex;gap:8px;align-items:center;padding:0 16px}
+#post .bar i{width:12px;height:12px;border-radius:50%;background:#cfc6b2}
+#post .shot img{width:100%;height:470px;object-fit:cover;object-position:top;display:block}
+#post .foot{margin-top:auto;background:#0e4a54;color:#fff;border-radius:22px;padding:30px 40px;display:flex;justify-content:space-between;align-items:center}
+#post .foot b{font-family:'DM Serif Display',serif;font-weight:400;font-size:46px}
+#post .foot span{font-size:26px;opacity:.85}
+</style></head><body>
+<div class="tools">
+  <h2>Post maker</h2>
+  <label for="site">Pick a site</label><select id="site"></select>
+  <label for="cap">Caption (edit if you like)</label><textarea id="cap"></textarea>
+  <button id="dl">Save image</button><button class="alt" id="cp">Copy caption</button><button class="alt" id="nx">Next caption</button>
+  <p class="note" id="msg">Save the image, copy the caption, then paste both into your post.</p>
+</div>
+<div class="holder" id="holder"><div id="post">
+  <div class="k" id="k"></div>
+  <h1>A website like this. <em>$149.</em></h1>
+  <p>One time. No monthly bill. The site is yours.</p>
+  <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img id="im" alt=""></div>
+  <div class="foot"><div><b>Call or text Paul</b><br><span>Set &amp; Forget Media</span></div><b>(561) 255-7285</b></div>
+</div></div>
+<script src="sites.js"></script>
+<script src="html2canvas.min.js"></script>
+<script>
+var sel = document.getElementById('site'), cap = document.getElementById('cap'), msg = document.getElementById('msg');
+var ci = 0, ready = [];
+function scale(){var h=document.getElementById('holder');document.getElementById('post').style.transform='scale('+(h.clientWidth/1080)+')'}
+addEventListener('resize', scale);
+function show(){
+  var s = ready[sel.value];
+  document.getElementById('k').textContent = s.label || s.tag;
+  document.getElementById('im').src = 'images/' + s.image;
+  scale();
+}
+// Only list sites whose screenshot exists.
+var pending = window.SITES.length;
+window.SITES.forEach(function (s) {
+  var p = new Image();
+  p.onload = function () { ready.push(s) };
+  p.onend = null;
+  p.onerror = function(){};
+  p.src = 'images/' + s.image;
+});
+setTimeout(function () {
+  ready.sort(function(a,b){return window.SITES.indexOf(a)-window.SITES.indexOf(b)});
+  ready.forEach(function (s, i) { var o = document.createElement('option'); o.value = i; o.textContent = s.name; sel.appendChild(o) });
+  cap.value = window.CAPTIONS[0]; show();
+}, 700);
+sel.addEventListener('change', show);
+document.getElementById('nx').addEventListener('click', function(){ ci = (ci+1) % window.CAPTIONS.length; cap.value = window.CAPTIONS[ci] });
+document.getElementById('cp').addEventListener('click', function(){
+  cap.select();
+  (navigator.clipboard ? navigator.clipboard.writeText(cap.value) : Promise.reject()).then(function(){msg.textContent='Caption copied.'}, function(){document.execCommand('copy');msg.textContent='Caption copied.'});
+});
+document.getElementById('dl').addEventListener('click', function(){
+  var post = document.getElementById('post'), old = post.style.transform;
+  post.style.transform = 'none';
+  html2canvas(post, {width:1080,height:1350,scale:1,useCORS:true}).then(function(c){
+    post.style.transform = old;
+    var a = document.createElement('a');
+    a.download = (ready[sel.value].name.toLowerCase().replace(/[^a-z0-9]+/g,'-')) + '-post.png';
+    a.href = c.toDataURL('image/png'); a.click();
+    msg.textContent = 'Image saved. Check your downloads.';
+  });
+});
+</script></body></html>

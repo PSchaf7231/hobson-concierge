@@ -92,16 +92,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 0 40px}
   <section>
     <h2>Sites we have built</h2>
     <p class="lead">Real sites for real businesses. Tap through and look, then picture yours up here.</p>
-    <div class="grid" id="grid">
-      <article class="card" data-img="shot-valeriya.jpg"><img src="images/shot-valeriya.jpg" alt="Valeriya Nerouch Interiors website"><div class="b"><span class="tag">Interior Design</span><h3>Valeriya Nerouch Interiors</h3><p>A portfolio site for a Miami interior designer. The photography does the talking.</p><a class="go" href="https://valeriyanerouch.vercel.app" target="_blank" rel="noopener">See it live →</a></div></article>
-      <article class="card" data-img="shot-hobson.jpg"><img src="images/shot-hobson.jpg" alt="Ask Hobson website"><div class="b"><span class="tag">Real Estate</span><h3>Ask Hobson</h3><p>A home concierge that answers buyers around the clock, on the hours people actually shop.</p><a class="go" href="https://askhobson.homes" target="_blank" rel="noopener">See it live →</a></div></article>
-      <!-- More cards appear automatically when their screenshot is added to /images. -->
-      <article class="card" data-img="shot-trattoria.jpg" hidden><img src="images/shot-trattoria.jpg" alt="Trattoria Lume website"><div class="b"><span class="tag">Restaurant</span><h3>Trattoria Lume</h3><p>An Italian restaurant site with the menu, the room, and the phone number up front.</p><a class="go" href="https://trattorialume.com" target="_blank" rel="noopener">See it live →</a></div></article>
-      <article class="card" data-img="shot-pools.jpg" hidden><img src="images/shot-pools.jpg" alt="Solace Pools website"><div class="b"><span class="tag">Pool Builder</span><h3>Solace Pools &amp; Outdoor Living</h3><p>Pools and outdoor living, shown the way customers dream about them.</p><a class="go" href="https://solacepools.setandforgetmedia.com" target="_blank" rel="noopener">See it live →</a></div></article>
-      <article class="card" data-img="shot-nextendeavor.jpg" hidden><img src="images/shot-nextendeavor.jpg" alt="Next Endeavor CRE website"><div class="b"><span class="tag">Commercial Real Estate</span><h3>Next Endeavor CRE</h3><p>Commercial real estate, presented clean for buyers, sellers and tenants.</p><a class="go" href="https://nextendeavorcre.com" target="_blank" rel="noopener">See it live →</a></div></article>
-      <article class="card" data-img="shot-bakery.jpg" hidden><img src="images/shot-bakery.jpg" alt="Melt Bake House website"><div class="b"><span class="tag">Bakery</span><h3>Melt Bake House</h3><p>A bakery site as warm as the ovens, with goods up front and easy to order.</p><a class="go" href="https://mbh-liart.vercel.app" target="_blank" rel="noopener">See it live →</a></div></article>
-      <article class="card" data-img="shot-tattoo.jpg" hidden><img src="images/shot-tattoo.jpg" alt="Rhino Ink demo website"><div class="b"><span class="tag">Tattoo Studio · Demo</span><h3>Rhino Ink</h3><p>A demo site for a tattoo studio, with a gallery of the work and booking on the page.</p><a class="go" href="https://rhinoink.vibepreview.app" target="_blank" rel="noopener">See it live →</a></div></article>
-    </div>
+    <div class="grid" id="grid"></div>
   </section>
 
   <section>
@@ -120,14 +111,19 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 0 40px}
   </section>
   <footer>Set &amp; Forget Media · Paul Schafranick · Boca Raton / Delray Beach, Florida</footer>
 </div>
+<script src="sites.js"></script>
 <script>
-// Show a card only if its screenshot file exists, so there are never empty boxes.
-document.querySelectorAll('.card[data-img]').forEach(function (c) {
-  var im = c.querySelector('img');
+// Builds the cards from sites.js. A card only shows if its screenshot file exists.
+var grid = document.getElementById('grid');
+function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+window.SITES.forEach(function (s) {
+  var card = document.createElement('article'); card.className = 'card'; card.hidden = true;
+  card.innerHTML = '<img src="images/' + esc(s.image) + '" alt="' + esc(s.name) + ' website"><div class="b"><span class="tag">' + esc(s.tag) +
+    '</span><h3>' + esc(s.name) + '</h3><p>' + esc(s.blurb) + '</p><a class="go" href="' + esc(s.url) + '" target="_blank" rel="noopener">See it live \u2192</a></div>';
+  grid.appendChild(card); // keeps the order of sites.js
   var probe = new Image();
-  probe.onload = function () { c.hidden = false };
-  probe.onerror = function () { c.hidden = true };
-  probe.src = 'images/' + c.dataset.img;
+  probe.onload = function () { card.hidden = false };
+  probe.src = 'images/' + s.image;
 });
 </script>
 </body>

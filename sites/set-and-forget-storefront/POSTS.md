@@ -1,6 +1,6 @@
 # Daily posts: Set & Forget Media
 
-Images are in `posts/` (1080x1350, ready for Facebook, Instagram and groups). Add a new one for every
+Easiest way: open `maker.html`, pick a site, press Save image, then Copy caption. (Old ready-made images are in `posts/`.)
 new screenshot: copy a screenshot into `images/`, then open `post.html?i=<file>&k=<label>`.
 Link to put in posts: your storefront page once it is online.
 
